@@ -75,4 +75,4 @@ class IndexingService:
     def get_metadata(self, url: str) -> Dict[str, Any]:
         """Get indexing notification metadata for a URL."""
         svc = self._factory.indexing()
-        return svc.urlNotifications().getMetadata(url=url).execute()
+        return svc.urlNotifications().getMetadata(url=url).execute()  # type: ignore[no-any-return]

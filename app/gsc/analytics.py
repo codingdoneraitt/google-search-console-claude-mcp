@@ -10,8 +10,6 @@ import logging
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional
 
-from googleapiclient.errors import HttpError
-
 from gsc.factory import GoogleServiceFactory
 
 logger = logging.getLogger(__name__)
@@ -40,7 +38,7 @@ def _build_dimension_filter(
     filter_query: Optional[str],
     filter_country: Optional[str],
     filter_device: Optional[str],
-) -> Optional[List[dict]]:
+) -> Optional[list[dict[str, Any]]]:
     filters = []
     if filter_page:
         filters.append({"dimension": "page", "operator": "contains", "expression": filter_page})
@@ -140,7 +138,7 @@ class AnalyticsService:
     ) -> Dict[str, Any]:
         dims = _parse_dimensions(dimensions)
 
-        def _fetch(start: str, end: str) -> Dict[str, dict]:
+        def _fetch(start: str, end: str) -> dict[str, dict[str, Any]]:
             result = self.query(
                 site_url,
                 start_date=start,

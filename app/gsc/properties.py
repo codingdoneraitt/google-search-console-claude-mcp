@@ -5,10 +5,8 @@ PropertyService — manages Search Console site properties.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, asdict
-from typing import List
-
-from googleapiclient.errors import HttpError
+from dataclasses import dataclass
+from typing import Any, List
 
 from gsc.factory import GoogleServiceFactory
 
@@ -33,9 +31,9 @@ class PropertyService:
             for s in result.get("siteEntry", [])
         ]
 
-    def get(self, site_url: str) -> dict:
+    def get(self, site_url: str) -> dict[str, Any]:
         svc = self._factory.search_console()
-        return svc.sites().get(siteUrl=site_url).execute()
+        return svc.sites().get(siteUrl=site_url).execute()  # type: ignore[no-any-return]
 
     def add(self, site_url: str) -> None:
         svc = self._factory.search_console()

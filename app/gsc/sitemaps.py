@@ -14,7 +14,7 @@ from gsc.factory import GoogleServiceFactory
 logger = logging.getLogger(__name__)
 
 
-def _format_sitemap(s: dict) -> Dict[str, Any]:
+def _format_sitemap(s: dict[str, Any]) -> Dict[str, Any]:
     return {
         "path": s.get("path"),
         "last_submitted": s.get("lastSubmitted"),

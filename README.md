@@ -5,8 +5,8 @@ Deployed as a serverless AWS Lambda container, managed entirely with Terraform.
 
 ## Architecture
 
-![Architecture](images/architecture.drawio)
-> Open `images/architecture.drawio` in [draw.io](https://app.diagrams.net/) to view the interactive diagram.
+![Architecture](images/architecture.png)
+> Edit the diagram: open `images/architecture.drawio` in [draw.io](https://app.diagrams.net/).
 
 ```
 Claude.ai ──HTTPS/MCP──▶ Lambda Function URL

@@ -7,9 +7,6 @@ resource "aws_lambda_function" "gsc_mcp" {
   memory_size = var.lambda_memory_mb
   timeout     = var.lambda_timeout_seconds
 
-  # RESPONSE_STREAM is required for MCP streamable-http
-  invoke_mode = "RESPONSE_STREAM"
-
   environment {
     variables = {
       GOOGLE_CREDENTIALS_SECRET_NAME = aws_secretsmanager_secret.google_credentials.name

@@ -14,7 +14,7 @@ from gsc.factory import GoogleServiceFactory
 logger = logging.getLogger(__name__)
 
 
-def _safe_str(val) -> Optional[str]:
+def _safe_str(val: object) -> Optional[str]:
     return str(val) if val is not None else None
 
 

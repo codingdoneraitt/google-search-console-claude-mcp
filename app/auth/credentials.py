@@ -18,6 +18,7 @@ import os
 import threading
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
+from typing import Any, cast
 
 import boto3
 from botocore.exceptions import ClientError
@@ -44,7 +45,7 @@ class _CredentialStrategy(ABC):
     """Abstract strategy for loading raw credential data."""
 
     @abstractmethod
-    def load(self) -> dict:
+    def load(self) -> dict[str, Any]:
         """
         Return a dict with keys: client_id, client_secret, refresh_token.
         Must never log or expose secret values.
@@ -63,7 +64,7 @@ class _SecretsManagerStrategy(_CredentialStrategy):
         self._secret_name = secret_name
         self._region = region
 
-    def load(self) -> dict:
+    def load(self) -> dict[str, Any]:
         client = boto3.client("secretsmanager", region_name=self._region)
         try:
             response = client.get_secret_value(SecretId=self._secret_name)
@@ -74,7 +75,7 @@ class _SecretsManagerStrategy(_CredentialStrategy):
                 f"Could not retrieve secret '{self._secret_name}' (AWS error code: {code})"
             ) from exc
 
-        data = json.loads(response["SecretString"])
+        data = cast(dict[str, Any], json.loads(response["SecretString"]))
         _validate_credential_payload(data)
         return data
 
@@ -84,7 +85,7 @@ class _EnvVarStrategy(_CredentialStrategy):
 
     _REQUIRED = ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN")
 
-    def load(self) -> dict:
+    def load(self) -> dict[str, Any]:
         missing = [k for k in self._REQUIRED if not os.environ.get(k)]
         if missing:
             raise EnvironmentError(
@@ -102,7 +103,7 @@ class _EnvVarStrategy(_CredentialStrategy):
 # ---------------------------------------------------------------------------
 
 
-def _validate_credential_payload(data: dict) -> None:
+def _validate_credential_payload(data: dict[str, Any]) -> None:
     required = {"client_id", "client_secret", "refresh_token"}
     missing = required - set(data.keys())
     if missing:
@@ -161,16 +162,19 @@ class CredentialProvider:
     def _needs_refresh(self) -> bool:
         if self._credentials is None:
             return True
-        if not self._credentials.valid:
+        if not self._credentials.valid:  # type: ignore[union-attr]
             return True
-        if self._credentials.expiry:
-            remaining = (self._credentials.expiry.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).total_seconds()
-            return remaining < _REFRESH_BUFFER_SECONDS
+        if self._credentials.expiry:  # type: ignore[union-attr]
+            remaining: float = (
+                self._credentials.expiry.replace(tzinfo=timezone.utc)  # type: ignore[union-attr]
+                - datetime.now(timezone.utc)
+            ).total_seconds()
+            return bool(remaining < _REFRESH_BUFFER_SECONDS)
         return False
 
     def _build_and_refresh(self) -> Credentials:
         data = self._strategy.load()
-        creds = Credentials(
+        creds = Credentials(  # type: ignore[no-untyped-call]
             token=None,
             refresh_token=data["refresh_token"],
             token_uri="https://oauth2.googleapis.com/token",
