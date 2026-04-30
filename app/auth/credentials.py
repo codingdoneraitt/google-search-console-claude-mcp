@@ -162,11 +162,11 @@ class CredentialProvider:
     def _needs_refresh(self) -> bool:
         if self._credentials is None:
             return True
-        if not self._credentials.valid:  # type: ignore[union-attr]
+        if not self._credentials.valid:
             return True
-        if self._credentials.expiry:  # type: ignore[union-attr]
+        if self._credentials.expiry:
             remaining: float = (
-                self._credentials.expiry.replace(tzinfo=timezone.utc)  # type: ignore[union-attr]
+                self._credentials.expiry.replace(tzinfo=timezone.utc)
                 - datetime.now(timezone.utc)
             ).total_seconds()
             return bool(remaining < _REFRESH_BUFFER_SECONDS)

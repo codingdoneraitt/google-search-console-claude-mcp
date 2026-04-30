@@ -27,6 +27,7 @@ fi
 : "${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID in .env or environment}"
 : "${GOOGLE_CLIENT_SECRET:?Set GOOGLE_CLIENT_SECRET in .env or environment}"
 : "${GOOGLE_REFRESH_TOKEN:?Set GOOGLE_REFRESH_TOKEN in .env or environment}"
+: "${MCP_API_KEY:?Set MCP_API_KEY in .env or environment}"
 
 # ─── Terraform init + apply ──────────────────────────────────────────────────
 log "Initialising Terraform..."
@@ -38,6 +39,7 @@ terraform -chdir="$TF_DIR" plan \
   -var="google_client_id=$GOOGLE_CLIENT_ID" \
   -var="google_client_secret=$GOOGLE_CLIENT_SECRET" \
   -var="google_refresh_token=$GOOGLE_REFRESH_TOKEN" \
+  -var="mcp_api_key=$MCP_API_KEY" \
   -out="$TF_DIR/tfplan"
 
 log "Applying..."

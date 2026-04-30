@@ -11,6 +11,7 @@ resource "aws_lambda_function" "gsc_mcp" {
     variables = {
       GOOGLE_CREDENTIALS_SECRET_NAME = aws_secretsmanager_secret.google_credentials.name
       AWS_REGION_NAME                = var.aws_region
+      MCP_API_KEY                    = var.mcp_api_key
       PORT                           = "8080"
       HOST                           = "0.0.0.0"
     }
@@ -34,7 +35,7 @@ resource "aws_lambda_function_url" "gsc_mcp" {
     allow_credentials = false
     allow_origins     = ["*"]
     allow_methods     = ["POST", "GET", "OPTIONS"]
-    allow_headers     = ["content-type", "mcp-session-id"]
+    allow_headers     = ["authorization", "content-type", "mcp-session-id"]
     max_age           = 300
   }
 }

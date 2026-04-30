@@ -56,6 +56,12 @@ variable "google_refresh_token" {
   sensitive   = true
 }
 
+variable "mcp_api_key" {
+  description = "Bearer token that clients must present in the Authorization header."
+  type        = string
+  sensitive   = true
+}
+
 variable "image_tag" {
   description = "Docker image tag to deploy."
   type        = string
