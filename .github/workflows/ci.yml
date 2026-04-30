@@ -63,7 +63,7 @@ jobs:
           pip install mypy types-requests
 
       - name: mypy
-        run: mypy app/ --ignore-missing-imports --strict
+        run: mypy app/
 
   # ─── 4. SAST (Bandit) ────────────────────────────────────────────────────
   sast:
