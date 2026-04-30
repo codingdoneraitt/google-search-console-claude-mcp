@@ -34,7 +34,7 @@ def register(mcp: FastMCP, service: "AnalyticsService") -> None:
         Query Search Console analytics with full dimension and filter support.
 
         Args:
-            site_url: Property URL e.g. 'https://certcompanion.com/'
+            site_url: Property URL e.g. 'https://example.com/'
             dimensions: Comma-separated — query, page, country, device, date, searchAppearance
             start_date: YYYY-MM-DD (default: 28 days ago)
             end_date: YYYY-MM-DD (default: yesterday)
@@ -133,7 +133,9 @@ def register(mcp: FastMCP, service: "AnalyticsService") -> None:
             return json.dumps({"error": str(exc)})
 
     @mcp.tool()
-    def get_performance_by_country(site_url: str, days: int = 28, row_limit: int = 50) -> str:
+    def get_performance_by_country(
+        site_url: str, days: int = 28, row_limit: int = 50
+    ) -> str:
         """
         Click/impression breakdown by country.
 

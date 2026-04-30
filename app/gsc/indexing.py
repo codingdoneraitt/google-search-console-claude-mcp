@@ -25,7 +25,9 @@ class IndexingService:
     def __init__(self, factory: GoogleServiceFactory) -> None:
         self._factory = factory
 
-    def notify(self, url: str, notification_type: str = "URL_UPDATED") -> Dict[str, Any]:
+    def notify(
+        self, url: str, notification_type: str = "URL_UPDATED"
+    ) -> Dict[str, Any]:
         """
         Publish an indexing notification for a single URL.
 
@@ -37,10 +39,16 @@ class IndexingService:
             raise ValueError(f"notification_type must be one of {_VALID_TYPES}")
 
         svc = self._factory.indexing()
-        result = svc.urlNotifications().publish(body={
-            "url": url,
-            "type": notification_type,
-        }).execute()
+        result = (
+            svc.urlNotifications()
+            .publish(
+                body={
+                    "url": url,
+                    "type": notification_type,
+                }
+            )
+            .execute()
+        )
 
         metadata = result.get("urlNotificationMetadata", {})
         latest = metadata.get("latestUpdate", {})
@@ -50,7 +58,9 @@ class IndexingService:
             "notify_time": latest.get("notifyTime"),
         }
 
-    def batch_notify(self, urls: List[str], notification_type: str = "URL_UPDATED") -> List[Dict[str, Any]]:
+    def batch_notify(
+        self, urls: List[str], notification_type: str = "URL_UPDATED"
+    ) -> List[Dict[str, Any]]:
         """Publish indexing notifications for multiple URLs."""
         if notification_type not in _VALID_TYPES:
             raise ValueError(f"notification_type must be one of {_VALID_TYPES}")
@@ -59,17 +69,27 @@ class IndexingService:
         results = []
         for url in urls:
             try:
-                result = svc.urlNotifications().publish(body={"url": url, "type": notification_type}).execute()
+                result = (
+                    svc.urlNotifications()
+                    .publish(body={"url": url, "type": notification_type})
+                    .execute()
+                )
                 metadata = result.get("urlNotificationMetadata", {})
                 latest = metadata.get("latestUpdate", {})
-                results.append({
-                    "url": url,
-                    "success": True,
-                    "notify_time": latest.get("notifyTime"),
-                })
+                results.append(
+                    {
+                        "url": url,
+                        "success": True,
+                        "notify_time": latest.get("notifyTime"),
+                    }
+                )
             except HttpError as exc:
-                logger.warning("Indexing notification failed for %s: %s", url, exc.status_code)
-                results.append({"url": url, "success": False, "error": f"HTTP {exc.status_code}"})
+                logger.warning(
+                    "Indexing notification failed for %s: %s", url, exc.status_code
+                )
+                results.append(
+                    {"url": url, "success": False, "error": f"HTTP {exc.status_code}"}
+                )
         return results
 
     def get_metadata(self, url: str) -> Dict[str, Any]:

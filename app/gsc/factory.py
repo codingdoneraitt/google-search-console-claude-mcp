@@ -36,11 +36,15 @@ class GoogleServiceFactory:
 
     def search_console(self) -> Any:
         """webmasters v3 — search analytics, sites, sitemaps."""
-        return build("webmasters", "v3", credentials=self._creds(), cache_discovery=False)
+        return build(
+            "webmasters", "v3", credentials=self._creds(), cache_discovery=False
+        )
 
     def url_inspection(self) -> Any:
         """searchconsole v1 — URL Inspection API."""
-        return build("searchconsole", "v1", credentials=self._creds(), cache_discovery=False)
+        return build(
+            "searchconsole", "v1", credentials=self._creds(), cache_discovery=False
+        )
 
     def indexing(self) -> Any:
         """indexing v3 — Google Indexing API."""

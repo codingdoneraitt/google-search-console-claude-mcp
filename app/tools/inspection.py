@@ -21,8 +21,8 @@ def register(mcp: FastMCP, service: "InspectionService") -> None:
         rich results, and AMP status.
 
         Args:
-            site_url: Property URL e.g. 'https://certcompanion.com/'
-            page_url: Exact page URL e.g. 'https://certcompanion.com/exams/isaca-cybersecurity-fund'
+            site_url: Property URL e.g. 'https://example.com/'
+            page_url: Exact page URL e.g. 'https://example.com/some-page'
         """
         try:
             result = service.inspect(site_url, page_url)
@@ -45,6 +45,10 @@ def register(mcp: FastMCP, service: "InspectionService") -> None:
             return json.dumps({"error": "No valid URLs provided."})
         try:
             results = service.batch_inspect(site_url, url_list)
-            return json.dumps({"site_url": site_url, "total": len(results), "results": results}, indent=2, default=str)
+            return json.dumps(
+                {"site_url": site_url, "total": len(results), "results": results},
+                indent=2,
+                default=str,
+            )
         except (HttpError, RuntimeError) as exc:
             return json.dumps({"error": str(exc)})

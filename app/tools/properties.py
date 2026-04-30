@@ -20,10 +20,16 @@ def register(mcp: FastMCP, service: "PropertyService") -> None:
         """List all Google Search Console properties (sites) in the account."""
         try:
             props = service.list_all()
-            return json.dumps({
-                "total": len(props),
-                "properties": [{"url": p.url, "permission_level": p.permission_level} for p in props],
-            }, indent=2)
+            return json.dumps(
+                {
+                    "total": len(props),
+                    "properties": [
+                        {"url": p.url, "permission_level": p.permission_level}
+                        for p in props
+                    ],
+                },
+                indent=2,
+            )
         except (HttpError, RuntimeError) as exc:
             return json.dumps({"error": str(exc)})
 
@@ -33,7 +39,7 @@ def register(mcp: FastMCP, service: "PropertyService") -> None:
         Get details for a specific Search Console property.
 
         Args:
-            site_url: Property URL e.g. 'https://certcompanion.com/' or 'sc-domain:certcompanion.com'
+            site_url: Property URL e.g. 'https://example.com/' or 'sc-domain:example.com'
         """
         try:
             return json.dumps(service.get(site_url), indent=2, default=str)
@@ -46,7 +52,7 @@ def register(mcp: FastMCP, service: "PropertyService") -> None:
         Add a new property to Search Console.
 
         Args:
-            site_url: Full URL including protocol e.g. 'https://certcompanion.com/'
+            site_url: Full URL including protocol e.g. 'https://example.com/'
         """
         try:
             service.add(site_url)

@@ -12,6 +12,8 @@ import logging
 import os
 import sys
 
+from typing import Any, cast
+
 import uvicorn
 
 from auth.middleware import BearerTokenMiddleware
@@ -32,7 +34,7 @@ def main() -> None:
     api_key = os.environ.get("MCP_API_KEY", "")
 
     mcp = create_server()
-    app = mcp.streamable_http_app()
+    app = cast(Any, mcp).streamable_http_app()
 
     if api_key:
         app.add_middleware(BearerTokenMiddleware, api_key=api_key)

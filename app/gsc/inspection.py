@@ -22,14 +22,23 @@ class InspectionService:
     def __init__(self, factory: GoogleServiceFactory) -> None:
         self._factory = factory
 
-    def inspect(self, site_url: str, page_url: str, language_code: str = "en-US") -> Dict[str, Any]:
+    def inspect(
+        self, site_url: str, page_url: str, language_code: str = "en-US"
+    ) -> Dict[str, Any]:
         """Full URL inspection. Returns structured result."""
         svc = self._factory.url_inspection()
-        raw = svc.urlInspection().index().inspect(body={
-            "inspectionUrl": page_url,
-            "siteUrl": site_url,
-            "languageCode": language_code,
-        }).execute()
+        raw = (
+            svc.urlInspection()
+            .index()
+            .inspect(
+                body={
+                    "inspectionUrl": page_url,
+                    "siteUrl": site_url,
+                    "languageCode": language_code,
+                }
+            )
+            .execute()
+        )
 
         ir = raw.get("inspectionResult", {})
         idx = ir.get("indexStatusResult", {})
@@ -61,7 +70,9 @@ class InspectionService:
                 "detected_items": [
                     {
                         "name": item.get("name"),
-                        "issues": [i.get("issueMessage") for i in item.get("items", [])],
+                        "issues": [
+                            i.get("issueMessage") for i in item.get("items", [])
+                        ],
                     }
                     for item in rich.get("detectedItems", [])
                 ],
@@ -80,21 +91,30 @@ class InspectionService:
         svc = self._factory.url_inspection()
         for url in urls:
             try:
-                raw = svc.urlInspection().index().inspect(body={
-                    "inspectionUrl": url,
-                    "siteUrl": site_url,
-                }).execute()
+                raw = (
+                    svc.urlInspection()
+                    .index()
+                    .inspect(
+                        body={
+                            "inspectionUrl": url,
+                            "siteUrl": site_url,
+                        }
+                    )
+                    .execute()
+                )
                 idx = raw.get("inspectionResult", {}).get("indexStatusResult", {})
-                results.append({
-                    "url": url,
-                    "verdict": idx.get("verdict"),
-                    "coverage_state": idx.get("coverageState"),
-                    "indexing_state": idx.get("indexingState"),
-                    "last_crawl": _safe_str(idx.get("lastCrawlTime")),
-                    "page_fetch_state": idx.get("pageFetchState"),
-                    "robots_txt_state": idx.get("robotsTxtState"),
-                    "google_canonical": idx.get("googleCanonical"),
-                })
+                results.append(
+                    {
+                        "url": url,
+                        "verdict": idx.get("verdict"),
+                        "coverage_state": idx.get("coverageState"),
+                        "indexing_state": idx.get("indexingState"),
+                        "last_crawl": _safe_str(idx.get("lastCrawlTime")),
+                        "page_fetch_state": idx.get("pageFetchState"),
+                        "robots_txt_state": idx.get("robotsTxtState"),
+                        "google_canonical": idx.get("googleCanonical"),
+                    }
+                )
             except HttpError as exc:
                 logger.warning("Inspection failed for %s: %s", url, exc.status_code)
                 results.append({"url": url, "error": f"HTTP {exc.status_code}"})

@@ -53,7 +53,7 @@ class BearerTokenMiddleware(BaseHTTPMiddleware):
         if not auth_header.startswith(_PREFIX):
             return _UNAUTHORIZED
 
-        token = auth_header[len(_PREFIX):]
+        token = auth_header[len(_PREFIX) :]
         if not secrets.compare_digest(token.encode("utf-8"), self._api_key_bytes):
             return _UNAUTHORIZED
 

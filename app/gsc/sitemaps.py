@@ -7,8 +7,6 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional
 
-from googleapiclient.errors import HttpError
-
 from gsc.factory import GoogleServiceFactory
 
 logger = logging.getLogger(__name__)
@@ -38,7 +36,9 @@ class SitemapService:
     def __init__(self, factory: GoogleServiceFactory) -> None:
         self._factory = factory
 
-    def list_all(self, site_url: str, sitemap_index: Optional[str] = None) -> List[Dict[str, Any]]:
+    def list_all(
+        self, site_url: str, sitemap_index: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
         svc = self._factory.search_console()
         kwargs: Dict[str, Any] = {"siteUrl": site_url}
         if sitemap_index:

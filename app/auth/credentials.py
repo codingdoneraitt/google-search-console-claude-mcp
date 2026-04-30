@@ -155,7 +155,7 @@ class CredentialProvider:
         with self._lock:
             if self._needs_refresh():
                 self._credentials = self._build_and_refresh()
-            return self._credentials  # type: ignore[return-value]
+            return self._credentials
 
     # -- Private helpers ----------------------------------------------------
 
@@ -174,7 +174,7 @@ class CredentialProvider:
 
     def _build_and_refresh(self) -> Credentials:
         data = self._strategy.load()
-        creds = Credentials(  # type: ignore[no-untyped-call]
+        creds = Credentials(
             token=None,
             refresh_token=data["refresh_token"],
             token_uri="https://oauth2.googleapis.com/token",

@@ -15,8 +15,12 @@ from gsc.factory import GoogleServiceFactory
 logger = logging.getLogger(__name__)
 
 # Valid single dimensions accepted by the API
-VALID_DIMENSIONS = frozenset({"query", "page", "country", "device", "date", "searchAppearance"})
-VALID_SEARCH_TYPES = frozenset({"web", "image", "video", "news", "discover", "googleNews"})
+VALID_DIMENSIONS = frozenset(
+    {"query", "page", "country", "device", "date", "searchAppearance"}
+)
+VALID_SEARCH_TYPES = frozenset(
+    {"web", "image", "video", "news", "discover", "googleNews"}
+)
 VALID_AGGREGATION_TYPES = frozenset({"auto", "byPage", "byProperty"})
 
 
@@ -29,7 +33,9 @@ def _parse_dimensions(raw: str) -> List[str]:
     dims = [d.strip() for d in raw.split(",") if d.strip()]
     invalid = [d for d in dims if d not in VALID_DIMENSIONS]
     if invalid:
-        raise ValueError(f"Invalid dimensions: {invalid}. Valid: {sorted(VALID_DIMENSIONS)}")
+        raise ValueError(
+            f"Invalid dimensions: {invalid}. Valid: {sorted(VALID_DIMENSIONS)}"
+        )
     return dims
 
 
@@ -41,16 +47,28 @@ def _build_dimension_filter(
 ) -> Optional[list[dict[str, Any]]]:
     filters = []
     if filter_page:
-        filters.append({"dimension": "page", "operator": "contains", "expression": filter_page})
+        filters.append(
+            {"dimension": "page", "operator": "contains", "expression": filter_page}
+        )
     if filter_query:
-        filters.append({"dimension": "query", "operator": "contains", "expression": filter_query})
+        filters.append(
+            {"dimension": "query", "operator": "contains", "expression": filter_query}
+        )
     if filter_country:
-        filters.append({"dimension": "country", "operator": "equals", "expression": filter_country.upper()})
+        filters.append(
+            {
+                "dimension": "country",
+                "operator": "equals",
+                "expression": filter_country.upper(),
+            }
+        )
     if filter_device:
         valid_devices = {"DESKTOP", "MOBILE", "TABLET"}
         dev = filter_device.upper()
         if dev not in valid_devices:
-            raise ValueError(f"Invalid device filter '{filter_device}'. Must be one of {valid_devices}.")
+            raise ValueError(
+                f"Invalid device filter '{filter_device}'. Must be one of {valid_devices}."
+            )
         filters.append({"dimension": "device", "operator": "equals", "expression": dev})
     return [{"filters": filters}] if filters else None
 
@@ -81,7 +99,9 @@ class AnalyticsService:
         Returns a dict with 'rows' (formatted) and metadata.
         """
         if search_type not in VALID_SEARCH_TYPES:
-            raise ValueError(f"Invalid search_type '{search_type}'. Valid: {sorted(VALID_SEARCH_TYPES)}")
+            raise ValueError(
+                f"Invalid search_type '{search_type}'. Valid: {sorted(VALID_SEARCH_TYPES)}"
+            )
         if aggregation_type not in VALID_AGGREGATION_TYPES:
             raise ValueError(f"Invalid aggregation_type '{aggregation_type}'.")
 
@@ -101,7 +121,9 @@ class AnalyticsService:
             "aggregationType": aggregation_type,
         }
 
-        filter_groups = _build_dimension_filter(filter_page, filter_query, filter_country, filter_device)
+        filter_groups = _build_dimension_filter(
+            filter_page, filter_query, filter_country, filter_device
+        )
         if filter_groups:
             body["dimensionFilterGroups"] = filter_groups
 
@@ -166,13 +188,17 @@ class AnalyticsService:
             dim_vals = dict(zip(dims, key.split("|")))
             r1, r2 = p1.get(key, _zero), p2.get(key, _zero)
             click_diff = r2["clicks"] - r1["clicks"]
-            comparison.append({
-                **dim_vals,
-                "period1": r1,
-                "period2": r2,
-                "click_change": click_diff,
-                "click_change_pct": round(click_diff / r1["clicks"] * 100, 1) if r1["clicks"] else None,
-            })
+            comparison.append(
+                {
+                    **dim_vals,
+                    "period1": r1,
+                    "period2": r2,
+                    "click_change": click_diff,
+                    "click_change_pct": round(click_diff / r1["clicks"] * 100, 1)
+                    if r1["clicks"]
+                    else None,
+                }
+            )
 
         comparison.sort(key=lambda x: abs(x["click_change"]), reverse=True)
         return {

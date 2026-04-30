@@ -25,7 +25,9 @@ def register(mcp: FastMCP, service: "SitemapService") -> None:
         """
         try:
             sitemaps = service.list_all(site_url, sitemap_index)
-            return json.dumps({"total": len(sitemaps), "sitemaps": sitemaps}, indent=2, default=str)
+            return json.dumps(
+                {"total": len(sitemaps), "sitemaps": sitemaps}, indent=2, default=str
+            )
         except (HttpError, RuntimeError) as exc:
             return json.dumps({"error": str(exc)})
 
@@ -36,7 +38,7 @@ def register(mcp: FastMCP, service: "SitemapService") -> None:
 
         Args:
             site_url: Property URL
-            sitemap_url: Full sitemap URL e.g. 'https://certcompanion.com/sitemap.xml'
+            sitemap_url: Full sitemap URL e.g. 'https://example.com/sitemap.xml'
         """
         try:
             result = service.get(site_url, sitemap_url)
@@ -55,7 +57,9 @@ def register(mcp: FastMCP, service: "SitemapService") -> None:
         """
         try:
             service.submit(site_url, sitemap_url)
-            return json.dumps({"success": True, "submitted": sitemap_url, "property": site_url})
+            return json.dumps(
+                {"success": True, "submitted": sitemap_url, "property": site_url}
+            )
         except (HttpError, RuntimeError) as exc:
             return json.dumps({"error": str(exc)})
 

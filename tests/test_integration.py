@@ -29,6 +29,7 @@ if _APP_DIR not in sys.path:
 # Load .env for local runs (does not override existing env vars)
 # ---------------------------------------------------------------------------
 
+
 def _load_dotenv() -> None:
     env_file = Path(__file__).parent.parent / ".env"
     if not env_file.exists():
@@ -48,7 +49,13 @@ _load_dotenv()
 # Skip when credentials are absent (CI)
 # ---------------------------------------------------------------------------
 
-_REQUIRED_ENV = ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN")
+_REQUIRED_ENV = (
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GOOGLE_REFRESH_TOKEN",
+    "GSC_SITE_URL",
+    "GSC_HOME_URL",
+)
 _HAS_CREDS = all(os.environ.get(k) for k in _REQUIRED_ENV)
 
 pytestmark = [
@@ -60,49 +67,56 @@ pytestmark = [
 # Fixtures (module-scoped — one auth round-trip per test run)
 # ---------------------------------------------------------------------------
 
-SITE_URL = "sc-domain:certcompanion.com"
-HOME_URL = "https://certcompanion.com/"
+SITE_URL = os.environ.get("GSC_SITE_URL", "")
+HOME_URL = os.environ.get("GSC_HOME_URL", "")
 
 
 @pytest.fixture(scope="module")
 def credential_provider() -> Any:
     from auth.credentials import CredentialProvider
+
     return CredentialProvider.from_environment()
 
 
 @pytest.fixture(scope="module")
 def factory(credential_provider: Any) -> Any:
     from gsc.factory import GoogleServiceFactory
+
     return GoogleServiceFactory(credential_provider)
 
 
 @pytest.fixture(scope="module")
 def property_svc(factory: Any) -> Any:
     from gsc.properties import PropertyService
+
     return PropertyService(factory)
 
 
 @pytest.fixture(scope="module")
 def analytics_svc(factory: Any) -> Any:
     from gsc.analytics import AnalyticsService
+
     return AnalyticsService(factory)
 
 
 @pytest.fixture(scope="module")
 def sitemap_svc(factory: Any) -> Any:
     from gsc.sitemaps import SitemapService
+
     return SitemapService(factory)
 
 
 @pytest.fixture(scope="module")
 def inspection_svc(factory: Any) -> Any:
     from gsc.inspection import InspectionService
+
     return InspectionService(factory)
 
 
 @pytest.fixture(scope="module")
 def indexing_svc(factory: Any) -> Any:
     from gsc.indexing import IndexingService
+
     return IndexingService(factory)
 
 
@@ -122,12 +136,10 @@ class TestProperties:
         props = property_svc.list_all()
         assert len(props) > 0
 
-    def test_certcompanion_present(self, property_svc: Any) -> None:
+    def test_site_url_in_properties(self, property_svc: Any) -> None:
         props = property_svc.list_all()
         urls = [p.url for p in props]
-        assert any("certcompanion" in u for u in urls), (
-            f"certcompanion.com not found among properties: {urls}"
-        )
+        assert SITE_URL in urls, f"{SITE_URL} not found among properties: {urls}"
 
     def test_get_property_returns_dict(self, property_svc: Any) -> None:
         result = property_svc.get(SITE_URL)
@@ -280,7 +292,7 @@ class TestInspection:
         assert "mobile_usability" in result
 
     def test_batch_inspect(self, inspection_svc: Any) -> None:
-        urls = [HOME_URL, "https://certcompanion.com/pricing"]
+        urls = [HOME_URL, HOME_URL.rstrip("/") + "/pricing"]
         results = inspection_svc.batch_inspect(site_url=SITE_URL, urls=urls)
         assert len(results) == len(urls)
         for r in results:

@@ -45,12 +45,16 @@ def register(mcp: FastMCP, service: "IndexingService") -> None:
         try:
             results = service.batch_notify(url_list, "URL_UPDATED")
             success = sum(1 for r in results if r.get("success"))
-            return json.dumps({
-                "total": len(results),
-                "success": success,
-                "failed": len(results) - success,
-                "results": results,
-            }, indent=2, default=str)
+            return json.dumps(
+                {
+                    "total": len(results),
+                    "success": success,
+                    "failed": len(results) - success,
+                    "results": results,
+                },
+                indent=2,
+                default=str,
+            )
         except (ValueError, RuntimeError) as exc:
             return json.dumps({"error": str(exc)})
 
