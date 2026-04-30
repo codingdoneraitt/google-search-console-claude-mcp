@@ -1,0 +1,44 @@
+# ─── Secrets (NEVER commit these) ───────────────────────────────────────────
+.env
+*.env
+*.pem
+*.key
+*credentials*.json
+*service_account*.json
+token.json
+client_secrets.json
+
+# ─── Terraform ───────────────────────────────────────────────────────────────
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+tfplan
+terraform/.terraform/
+terraform/tfplan
+
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+*.tar
+
+# ─── OS ──────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
