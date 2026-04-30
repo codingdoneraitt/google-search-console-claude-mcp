@@ -1,141 +1,145 @@
 <mxfile host="app.diagrams.net" modified="2026-04-30T00:00:00.000Z" agent="Claude Code" version="21.0.0">
   <diagram id="gsc-mcp-arch" name="GSC MCP Architecture">
-    <mxGraphModel dx="1200" dy="640" grid="0" gridSize="10" guides="0" tooltips="1" connect="0" arrows="0" fold="0" page="0" pageScale="1" pageWidth="1200" pageHeight="640" math="0" shadow="0">
+    <mxGraphModel dx="1422" dy="762" grid="0" gridSize="10" guides="0" tooltips="1" connect="0" arrows="0" fold="0" page="0" pageScale="1" pageWidth="1440" pageHeight="660" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- Title -->
-        <mxCell id="title" value="Google Search Console — Remote MCP Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
-          <mxGeometry x="150" y="18" width="900" height="34" as="geometry" />
+        <mxCell id="title" value="Google Search Console — Remote MCP Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="160" y="16" width="1080" height="36" as="geometry" />
         </mxCell>
 
         <!-- ── Claude.ai ── -->
-        <mxCell id="claude" value="Claude.ai" style="shape=mxgraph.aws4.user;fillColor=#232F3E;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=11;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="38" y="218" width="60" height="70" as="geometry" />
+        <mxCell id="claude" value="Claude.ai" style="shape=mxgraph.aws4.user;fillColor=#232F3E;strokeColor=none;fontColor=#232F3E;fontStyle=1;fontSize=11;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="36" y="220" width="64" height="76" as="geometry" />
         </mxCell>
 
         <!-- ── AWS Cloud boundary ── -->
-        <mxCell id="aws-box" value="AWS Cloud  ·  eu-central-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#F8F8F8;verticalAlign=top;align=left;spacingTop=12;spacingLeft=14;fontStyle=1;fontSize=13;fontColor=#232F3E;" vertex="1" parent="1">
-          <mxGeometry x="152" y="80" width="870" height="460" as="geometry" />
+        <mxCell id="aws-box" value="AWS Cloud  ·  eu-central-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#F0F2F5;verticalAlign=top;align=left;spacingTop=12;spacingLeft=14;fontStyle=1;fontSize=13;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="150" y="78" width="930" height="488" as="geometry" />
         </mxCell>
 
-        <!-- ── ECR (top, feeds Lambda, left of Lambda box) ── -->
-        <mxCell id="ecr" value="ECR" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#ED7100;labelBackgroundColor=#F8F8F8;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="242" y="122" width="54" height="54" as="geometry" />
+        <!-- ── ECR (top-left inside AWS, feeds Lambda) ── -->
+        <mxCell id="ecr" value="ECR" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#ED7100;labelBackgroundColor=#F0F2F5;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="236" y="120" width="56" height="56" as="geometry" />
         </mxCell>
 
         <!-- ── Lambda Function URL ── -->
-        <mxCell id="lambda-url" value="Lambda&#xa;Function URL" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#ED7100;labelBackgroundColor=#F8F8F8;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="242" y="234" width="54" height="54" as="geometry" />
+        <mxCell id="lambda-url" value="Lambda&#xa;Function URL" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#ED7100;labelBackgroundColor=#F0F2F5;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="236" y="238" width="56" height="56" as="geometry" />
         </mxCell>
 
         <!-- ── Lambda Container (FastMCP) ── -->
-        <mxCell id="lambda-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a2744;strokeColor=#3d5a99;arcSize=6;" vertex="1" parent="1">
-          <mxGeometry x="376" y="150" width="480" height="260" as="geometry" />
+        <mxCell id="lambda-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B2A4A;strokeColor=#3D6BB3;strokeWidth=2;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="370" y="148" width="510" height="288" as="geometry" />
         </mxCell>
-        <mxCell id="lambda-title" value="Lambda Container  ·  FastMCP Server (Python 3.12)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#ffffff;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="386" y="158" width="460" height="28" as="geometry" />
+        <mxCell id="lambda-title" value="Lambda Container  ·  FastMCP Server (Python 3.12)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="380" y="156" width="490" height="28" as="geometry" />
         </mxCell>
 
-        <!-- Tool boxes inside Lambda Container -->
-        <mxCell id="t-props" value="Properties&#xa;list / get / add / delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c7a219;strokeColor=none;fontColor=#ffffff;fontSize=10;align=center;" vertex="1" parent="1">
-          <mxGeometry x="392" y="198" width="152" height="52" as="geometry" />
+        <!-- Tool boxes (2-col grid) -->
+        <mxCell id="t-props" value="Properties&#xa;list / get / add / delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8A6914;strokeColor=none;fontColor=#FFFFFF;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="386" y="196" width="162" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="t-analytics" value="Analytics&#xa;queries / pages / compare" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c7a219;strokeColor=none;fontColor=#ffffff;fontSize=10;align=center;" vertex="1" parent="1">
-          <mxGeometry x="556" y="198" width="152" height="52" as="geometry" />
+        <mxCell id="t-analytics" value="Analytics&#xa;queries / pages / compare / trend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8A6914;strokeColor=none;fontColor=#FFFFFF;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="196" width="162" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="t-inspection" value="URL Inspection&#xa;inspect / batch inspect" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c7a219;strokeColor=none;fontColor=#ffffff;fontSize=10;align=center;" vertex="1" parent="1">
-          <mxGeometry x="392" y="264" width="152" height="52" as="geometry" />
+        <mxCell id="t-inspection" value="URL Inspection&#xa;inspect / batch inspect" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8A6914;strokeColor=none;fontColor=#FFFFFF;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="386" y="264" width="162" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="t-indexing" value="Indexing&#xa;request / batch / deleted" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c7a219;strokeColor=none;fontColor=#ffffff;fontSize=10;align=center;" vertex="1" parent="1">
-          <mxGeometry x="556" y="264" width="152" height="52" as="geometry" />
+        <mxCell id="t-indexing" value="Indexing&#xa;request / batch / notify deleted" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8A6914;strokeColor=none;fontColor=#FFFFFF;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="264" width="162" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="t-sitemaps" value="Sitemaps&#xa;list / submit / delete / refresh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c7a219;strokeColor=none;fontColor=#ffffff;fontSize=10;align=center;" vertex="1" parent="1">
-          <mxGeometry x="392" y="330" width="316" height="42" as="geometry" />
+        <mxCell id="t-sitemaps" value="Sitemaps  ·  list / get / submit / delete / refresh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8A6914;strokeColor=none;fontColor=#FFFFFF;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="386" y="332" width="336" height="44" as="geometry" />
         </mxCell>
-        <!-- Credential Provider -->
-        <mxCell id="cred" value="CredentialProvider  ·  auto-refresh, thread-safe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2d6a4f;strokeColor=none;fontColor=#ffffff;fontSize=10;align=center;" vertex="1" parent="1">
-          <mxGeometry x="392" y="384" width="316" height="16" as="geometry" />
+        <mxCell id="cred" value="CredentialProvider  ·  auto-refresh, thread-safe  ·  GoogleServiceFactory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1D5736;strokeColor=none;fontColor=#FFFFFF;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="386" y="390" width="336" height="30" as="geometry" />
         </mxCell>
 
         <!-- ── Secrets Manager ── -->
-        <mxCell id="secrets" value="Secrets Manager&#xa;google-credentials" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#DD344C;labelBackgroundColor=#F8F8F8;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="496" y="460" width="54" height="54" as="geometry" />
+        <mxCell id="secrets" value="Secrets Manager&#xa;google-credentials" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#DD344C;labelBackgroundColor=#F0F2F5;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="476" y="484" width="56" height="56" as="geometry" />
         </mxCell>
 
         <!-- ── CloudWatch ── -->
-        <mxCell id="cw" value="CloudWatch Logs&#xa;14-day retention" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#E7157B;labelBackgroundColor=#F8F8F8;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="650" y="460" width="54" height="54" as="geometry" />
+        <mxCell id="cw" value="CloudWatch Logs&#xa;14-day retention" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#E7157B;labelBackgroundColor=#F0F2F5;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="644" y="484" width="56" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- ── Terraform badge (bottom-right of AWS box) ── -->
+        <mxCell id="tf-badge" value="Managed by Terraform" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B42BC;strokeColor=none;fontColor=#FFFFFF;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="940" y="520" width="124" height="28" as="geometry" />
         </mxCell>
 
         <!-- ── Google APIs (outside AWS, right) ── -->
-        <mxCell id="google-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4e4;strokeColor=#c0392b;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="1058" y="150" width="142" height="260" as="geometry" />
+        <mxCell id="google-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#C0392B;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1122" y="148" width="168" height="288" as="geometry" />
         </mxCell>
-        <mxCell id="google-title" value="Google APIs" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#c0392b;fontStyle=1;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1060" y="158" width="138" height="28" as="geometry" />
+        <mxCell id="google-title" value="Google APIs" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#C0392B;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1124" y="156" width="164" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="g1" value="Search Console&#xa;webmasters v3" style="text;html=1;strokeColor=none;fillColor=#f5b7b1;rounded=1;align=center;fontSize=10;fontColor=#922b21;" vertex="1" parent="1">
-          <mxGeometry x="1070" y="198" width="118" height="42" as="geometry" />
+        <mxCell id="g1" value="Search Console&#xa;webmasters v3" style="text;html=1;strokeColor=none;fillColor=#F5B7B1;rounded=1;align=center;fontSize=10;fontColor=#922B21;" vertex="1" parent="1">
+          <mxGeometry x="1134" y="196" width="144" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="g2" value="URL Inspection&#xa;searchconsole v1" style="text;html=1;strokeColor=none;fillColor=#f5b7b1;rounded=1;align=center;fontSize=10;fontColor=#922b21;" vertex="1" parent="1">
-          <mxGeometry x="1070" y="252" width="118" height="42" as="geometry" />
+        <mxCell id="g2" value="URL Inspection&#xa;searchconsole v1" style="text;html=1;strokeColor=none;fillColor=#F5B7B1;rounded=1;align=center;fontSize=10;fontColor=#922B21;" vertex="1" parent="1">
+          <mxGeometry x="1134" y="254" width="144" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="g3" value="Indexing API&#xa;indexing v3" style="text;html=1;strokeColor=none;fillColor=#f5b7b1;rounded=1;align=center;fontSize=10;fontColor=#922b21;" vertex="1" parent="1">
-          <mxGeometry x="1070" y="306" width="118" height="42" as="geometry" />
+        <mxCell id="g3" value="Indexing API&#xa;indexing v3" style="text;html=1;strokeColor=none;fillColor=#F5B7B1;rounded=1;align=center;fontSize=10;fontColor=#922B21;" vertex="1" parent="1">
+          <mxGeometry x="1134" y="312" width="144" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="g4" value="OAuth 2.0" style="text;html=1;strokeColor=none;fillColor=#f5b7b1;rounded=1;align=center;fontSize=10;fontColor=#922b21;" vertex="1" parent="1">
-          <mxGeometry x="1070" y="360" width="118" height="30" as="geometry" />
+        <mxCell id="g4" value="OAuth 2.0  ·  auto-refresh" style="text;html=1;strokeColor=none;fillColor=#F5B7B1;rounded=1;align=center;fontSize=10;fontColor=#922B21;" vertex="1" parent="1">
+          <mxGeometry x="1134" y="370" width="144" height="32" as="geometry" />
         </mxCell>
 
         <!-- ═══════════════ ARROWS ═══════════════ -->
 
-        <!-- Claude → Lambda URL (horizontal) -->
-        <mxCell id="e-claude-url" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;" edge="1" source="claude" target="lambda-url" parent="1">
+        <!-- Claude → Lambda URL -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#232F3E;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" source="claude" target="lambda-url" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-claude-url-lbl" value="MCP / HTTPS" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#232F3E;" vertex="1" connectable="0" parent="e-claude-url">
+        <mxCell id="e1-lbl" value="MCP / HTTPS" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#232F3E;fontStyle=1;" vertex="1" connectable="0" parent="e1">
+          <mxGeometry x="-0.15" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- Lambda URL → Lambda Container -->
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#ED7100;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" source="lambda-url" target="lambda-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2-lbl" value="HTTP :8080" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#ED7100;fontStyle=1;" vertex="1" connectable="0" parent="e2">
           <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
 
-        <!-- Lambda URL → Lambda Container (horizontal) -->
-        <mxCell id="e-url-box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#ED7100;strokeWidth=2;endArrow=block;endFill=1;" edge="1" source="lambda-url" target="lambda-box" parent="1">
+        <!-- Lambda Container → Google APIs -->
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C0392B;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" source="lambda-box" target="google-box" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-url-box-lbl" value="HTTP :8080" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#ED7100;" vertex="1" connectable="0" parent="e-url-box">
+        <mxCell id="e3-lbl" value="OAuth2 API calls" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#C0392B;fontStyle=1;" vertex="1" connectable="0" parent="e3">
           <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
 
-        <!-- Lambda Container → Google APIs (horizontal, exits AWS box) -->
-        <mxCell id="e-box-google" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#c0392b;strokeWidth=2;endArrow=block;endFill=1;" edge="1" source="lambda-box" target="google-box" parent="1">
+        <!-- ECR → Lambda URL (container image) -->
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#ED7100;strokeWidth=1.5;dashed=1;dashPattern=8 4;endArrow=open;endFill=0;" edge="1" source="ecr" target="lambda-url" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-box-google-lbl" value="OAuth2 API calls" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#c0392b;" vertex="1" connectable="0" parent="e-box-google">
-          <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="e4-lbl" value="container image" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=9;fontColor=#ED7100;" vertex="1" connectable="0" parent="e4">
+          <mxGeometry x="0.2" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
 
-        <!-- ECR → Lambda URL (vertical, feeds image) -->
-        <mxCell id="e-ecr-url" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#ED7100;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" source="ecr" target="lambda-url" parent="1">
+        <!-- Secrets Manager → Lambda Container -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;strokeColor=#DD344C;strokeWidth=1.5;dashed=1;dashPattern=8 4;endArrow=open;endFill=0;" edge="1" source="secrets" target="lambda-box" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-ecr-lbl" value="container image" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=9;fontColor=#ED7100;" vertex="1" connectable="0" parent="e-ecr-url">
+        <mxCell id="e5-lbl" value="GetSecretValue" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=9;fontColor=#DD344C;" vertex="1" connectable="0" parent="e5">
           <mxGeometry x="0.15" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
 
-        <!-- Secrets Manager → Lambda Container (vertical up) -->
-        <mxCell id="e-secrets-box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;strokeColor=#DD344C;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" source="secrets" target="lambda-box" parent="1">
+        <!-- Lambda Container → CloudWatch -->
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.57;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#E7157B;strokeWidth=1.5;dashed=1;dashPattern=8 4;endArrow=open;endFill=0;" edge="1" source="lambda-box" target="cw" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e-secrets-lbl" value="GetSecretValue" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=9;fontColor=#DD344C;" vertex="1" connectable="0" parent="e-secrets-box">
-          <mxGeometry x="0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
-        </mxCell>
-
-        <!-- Lambda Container → CloudWatch (vertical down) -->
-        <mxCell id="e-box-cw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#E7157B;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" source="lambda-box" target="cw" parent="1">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-cw-lbl" value="logs" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=9;fontColor=#E7157B;" vertex="1" connectable="0" parent="e-box-cw">
+        <mxCell id="e6-lbl" value="logs" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=9;fontColor=#E7157B;" vertex="1" connectable="0" parent="e6">
           <mxGeometry x="0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
         </mxCell>
 
